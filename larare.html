@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nio ringar – för lärare och vuxna</title>
+<meta name="description" content="Nio ringar (jiǔliánhuán) – ett kinesiskt ringpussel om binära tal och Gray-kod. Regler, Lgr22, källor och diskussionsfrågor för lärare.">
+<link rel="icon" href="icon-180.png">
+<style>
+  :root { --ink:#3f3628; --muted:#7d6f57; --cream:#fffaf0; --accent:#9a6a1c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f4e7c9; color:var(--ink);
+         font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif; line-height:1.6; }
+  main { max-width:760px; margin:0 auto; padding:28px 16px 60px; }
+  h1 { font-size:30px; margin:12px 0 4px; }
+  .sub { color:var(--muted); margin:0 0 22px; }
+  section { background:var(--cream); border-radius:18px; padding:18px 20px; margin:16px 0;
+            box-shadow:0 2px 0 rgba(63,54,40,.08); }
+  h2 { font-size:20px; margin:0 0 10px; }
+  ul, ol { margin:0; padding-left:22px; }
+  li { margin:5px 0; }
+  a { color:#6b3b1f; }
+  a.btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none;
+          padding:12px 20px; border-radius:14px; font-weight:800; margin-top:8px; }
+  .citat { border-left:5px solid #f2c14e; padding:6px 0 6px 14px; color:#6b6046; }
+  .osaker { background:#fff4cf; border:2px dashed #d9a520; border-radius:14px; padding:10px 14px; }
+  .kalla { font-size:15px; color:var(--muted); }
+  .zh { font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif; }
+  footer { color:var(--muted); font-size:14px; margin-top:28px; text-align:center; }
+  footer a { color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Nio ringar</h1>
+  <p class="sub">Ett mekaniskt pussel från Kina: ringar på en stång som bara kan tas av i en viss
+  ordning. På kinesiska heter det <span class="zh" lang="zh-Hans">九连环</span> <i>jiǔliánhuán</i>,
+  ”nio länkade ringar”. För åk 7–9, och för nyfikna i åk 4–6 med 3–5 ringar.</p>
+  <a class="btn" href="./">Öppna spelet</a>
+
+  <section>
+    <h2>Regler – så som appen spelar dem</h2>
+    <ul>
+      <li>Ringarna sitter på en stång. Ring 1 är ringen längst till höger, närmast stångens öppna ände.</li>
+      <li><b>Ring 1</b> får alltid tas av eller sättas på.</li>
+      <li><b>Alla andra ringar</b> får tas av eller sättas på bara när ringen precis till höger sitter på
+      stången och alla ringar längre till höger är av.</li>
+      <li>Målet är att ta av alla ringar. När det är klart kan eleven göra tvärtom: sätta på alla igen.</li>
+      <li>Antalet ringar väljs från 3 till 9. Appen räknar dragen och visar det minsta möjliga antalet
+      (3 ringar: 5 drag, 5 ringar: 21, 9 ringar: 341).</li>
+      <li>Det finns ingen motståndare. Frågetecknet ger ett tips från Kotten: vilken ring som är nästa
+      i den kortaste lösningen.</li>
+      <li>”Lär dig reglerna” går igenom regeln i tre steg: en ring, två ringar och tre ringar.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Vad eleven tränar</h2>
+    <ul>
+      <li><b>Binära tal.</b> Under varje ring står 1 (på) eller 0 (av). Raden är ett binärt mönster.</li>
+      <li><b>Gray-kod.</b> Mellan två drag ändras alltid bara en siffra – det är just det som kallas
+      Gray-kod. Gör man om mönstret till ett vanligt binärt tal får man exakt hur många drag som är kvar
+      (gå från vänster: skriv samma siffra som förra om ringen är av, byt siffra om ringen är på).</li>
+      <li><b>Rekursion och algoritmer.</b> För att ta av ring <i>n</i> måste man först ta av ringarna
+      till höger om ring <i>n−1</i> – samma problem, fast mindre.</li>
+      <li><b>Exponentiell tillväxt.</b> Varje ny ring ungefär dubblar antalet drag: 1, 2, 5, 10, 21, 42, 85, 170, 341.</li>
+      <li><b>Uthållighet och problemlösning</b> – att pröva, fastna, få ett tips och förstå varför.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Koppling till Lgr22</h2>
+    <ul>
+      <li><b>Matematik, åk 4–6:</b> talsystem som använts i några kulturer genom historien, och det
+      binära talsystemet; strategier för problemlösning.</li>
+      <li><b>Matematik, åk 7–9:</b> strategier för problemlösning; algoritmer och hur de kan användas vid
+      programmering; mönster och samband (talföljder som växer).</li>
+      <li><b>Teknik / programmering:</b> ett steg-för-steg-tänkande som går att skriva som ett rekursivt program.</li>
+    </ul>
+    <p class="kalla">Underlag: Skolverkets kursplaner i Lgr22 och
+    <a href="https://www.studentlitteratur.se/globalassets/serier/laromedel/favorit-matematik/favorit_matris_4-6_lgr22_2021.pdf">Favorit matematik, matris Lgr22 åk 4–6</a>.</p>
+  </section>
+
+  <section>
+    <h2>Kulturen och historien</h2>
+    <ul>
+      <li>Ett leksaksspel med ”nio länkade ringar” nämns i Kina i början av 1500-talet, av författaren
+      Yang Shen. (<a href="https://en.wikipedia.org/wiki/Baguenaudier">Wikipedia: Baguenaudier</a>)</li>
+      <li>I Europa skrev Gerolamo Cardano om pusslet på 1500-talet, och senare John Wallis och Édouard Lucas.
+      (<a href="https://chinesepuzzles.org/nine-linked-rings/">Chinese Puzzles: Nine linked rings</a>)</li>
+      <li>Lösningen följer den binärt reflekterade Gray-koden, som i dag används i bland annat vridgivare.
+      (<a href="https://en.wikipedia.org/wiki/Gray_code">Wikipedia: Gray code</a>)</li>
+      <li>Samma sorts klurighet finns i Tornet i Hanoi, som Édouard Lucas gav ut 1883.</li>
+    </ul>
+    <p class="osaker"><b>Vi vet inte säkert:</b> det berättas ibland att pusslet är mycket äldre, men de äldsta
+    säkra källorna är från 1500-talet. Ett bra tillfälle att prata källkritik: vad är en berättelse, och vad är en källa?</p>
+  </section>
+
+  <section>
+    <h2>Frågor att prata om</h2>
+    <ol>
+      <li>Hur många drag behövs för 4 ringar? För 6? Ser ni ett mönster?</li>
+      <li>Varför ändras bara en siffra i taget? Var kan det vara bra i en maskin?</li>
+      <li>Kan ni skriva lösningen som en algoritm – ett recept – för någon annan?</li>
+      <li>Pusslet fanns både i Kina och i Europa. Hur kan en leksak resa så långt på 1500-talet?</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>AI och data</h2>
+    <p>Texten, reglerna, Kottens tips och spelets datorspelare skrevs med hjälp av AI när spelet
+    byggdes och ligger färdiga i appen. När eleven spelar skickas ingenting till någon AI: Kotten är en
+    liten regelstyrd datorspelare som räknar i webbläsaren. Inget barns data lämnar enheten, och
+    eleven kan därför aldrig få ett oväntat svar. Fakta i texten har källor ovan; det vi inte vet
+    säkert är markerat.</p>
+  </section>
+
+  <section>
+    <h2>Bra att veta</h2>
+    <ul>
+      <li>Inga konton, ingen reklam, inga köp och ingen tidspress.</li>
+      <li>Fungerar på iPad, telefon och dator, stående och liggande, och offline efter första besöket.</li>
+      <li>Kartan bygger på Natural Earth (fri att använda). Bilderna visar material – trä, sten och metall – aldrig människor i dräkt.</li>
+      <li>Ingår i serien <b>Världens spel</b>: traditionella spel från hela världen, med samma kort om var spelet kommer ifrån.</li>
+    </ul>
+  </section>
+
+  <footer>Version 1 · uppdaterad 2026-12-08 · <a href="./">Till spelet</a></footer>
+</main>
+</body>
+</html>

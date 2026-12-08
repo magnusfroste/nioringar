@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nio ringar – Kinas klurigaste ringpussel</title>
+<meta name="description" content="Nio ringar (jiǔliánhuán) är ett kinesiskt ringpussel från 1500-talet. Ta av alla ringar från stången – en regel, många drag. Barnet upptäcker binära tal och Gray-kod, med tips från Kotten. Från 3 till 9 ringar, fungerar offline.">
+<meta name="theme-color" content="#9a6a1c">
+<meta name="skolappar:version" content="1">
+<meta name="skolappar:updated" content="2026-12-08">
+<link rel="canonical" href="https://nioringar.skolappar.org/">
+<meta property="og:title" content="Nio ringar – Kinas klurigaste ringpussel">
+<meta property="og:description" content="Ta av alla ringar från stången. En enda regel, och mönstret är ett binärt tal. Ett pussel från Kina, med tips från Kotten.">
+<meta property="og:url" content="https://nioringar.skolappar.org/">
+<meta property="og:image" content="https://nioringar.skolappar.org/delningsbild.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root { --accent: #9a6a1c; }
+  .ringar { width: 100%; max-width: 980px; height: auto; max-height: 50vh; display: block; touch-action: manipulation; }
+  .ringar .bas { fill: #b98a55; stroke: #8a6236; stroke-width: 2; }
+  .ringar .stang { fill: none; stroke: #6f7a82; stroke-width: 7; stroke-linecap: round; }
+  .ringar .stang2 { fill: none; stroke: #b9c3ca; stroke-width: 2.5; stroke-linecap: round; }
+  .ringar .pinne { stroke: #7d6a4e; stroke-width: 4; stroke-linecap: round; }
+  .ringar .ring { fill: none; stroke: #c89b3c; stroke-width: 7; }
+  .ringar .ring.ljus { stroke: #f0d58c; stroke-width: 2.5; }
+  .ringar .kol { fill: transparent; cursor: pointer; }
+  .ringar .kol:focus { outline: none; }
+  .ringar .kol:focus-visible + g .ring { stroke: #e07b2a; }
+  .ringar .nr { font-size: 15px; fill: #7d6f57; text-anchor: middle; font-weight: 700; }
+  .ringar .bit { font-size: 26px; text-anchor: middle; font-weight: 800; fill: #3f3628; }
+  .ringar .bitbox { fill: #fffaf0; stroke: #e2d3b1; stroke-width: 2; }
+  .ringar .bitbox.ett { fill: #fbe7b8; stroke: #c89b3c; }
+  .ringar .tips .ring { stroke: #3f8f6b; }
+  .ringar .tipsbg { fill: #d9f0e4; }
+  .ringar .fel .ring { stroke: #c0392b; }
+  .monster { background: var(--card); border-radius: 16px; padding: 10px 14px; margin-top: 8px; font-size: 17px; max-width: 980px; width: 100%; }
+  .monster .rad { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+  .monster code { font-size: 22px; font-weight: 800; letter-spacing: 3px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .rakning { color: var(--muted); }
+  .antal { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .antal .knapp { min-width: 56px; flex: 0 0 auto; }
+  .antal .knapp.vald { outline: 4px solid var(--accent); }
+  #plan { flex-direction: column; }
+</style>
+</head>
+<body>
+<section id="meny" class="skarm aktiv">
+  <header class="topp">
+    <h1>Nio ringar</h1>
+    <p class="under">Ett ringpussel från Kina</p>
+  </header>
+  <div class="kotte-rad">
+    <canvas class="kotte" id="menyKotte" width="84" height="84" aria-hidden="true"></canvas>
+    <p class="prat">Hej! Ringarna sitter fast på stången. Kan du få av dem? Det finns bara en regel.</p>
+  </div>
+  <nav class="val">
+    <button class="knapp stor" id="larDig">Lär dig reglerna</button>
+    <p class="rubrik-liten">Hur många ringar?</p>
+    <div class="antal" id="antal"></div>
+    <button class="knapp stor" id="spela">Spela</button>
+  </nav>
+  <section class="kort" id="ursprung"></section>
+  <details class="vuxen">
+    <summary>För dig som är vuxen</summary>
+    <p><b>Vad är spelet?</b> Nio ringar (<i>jiǔliánhuán</i>, 九连环) är ett mekaniskt pussel: ringar på en
+    stång som bara kan tas av i en viss ordning. Barnet tar av ringarna en i taget. Mönstret av ringar på och
+    av är ett binärt tal (Gray-kod), och 9 ringar kräver minst 341 drag.</p>
+    <p><b>Var kommer det ifrån?</b> Kina. Pusslet nämns i början av 1500-talet och fick senare namnet
+    Cardanos ringar i Europa. Det är ett pussel, så det finns ingen motståndare – Kotten ger tips.</p>
+    <p>Inga konton, ingen reklam, inget lämnar enheten. <a href="larare.html">Lärarsidan: regler, Lgr22 och källor</a></p>
+  </details>
+  <p class="fot">Version 1 · uppdaterad 2026-12-08 · <a href="larare.html">För lärare</a></p>
+</section>
+
+<section id="spel" class="skarm">
+  <div class="spelrad">
+    <button class="knapp ikon" id="hem" aria-label="Till menyn">⌂</button>
+    <div class="titel" id="titel">Nio ringar</div>
+    <button class="knapp ikon" id="tipsKnapp" aria-label="Tips från Kotten">?</button>
+  </div>
+  <div class="besked">
+    <canvas class="kotte" id="spelKotte" width="60" height="60" aria-hidden="true"></canvas>
+    <p class="prat" id="prat" aria-live="polite"></p>
+  </div>
+  <div class="plan" id="plan">
+    <svg class="ringar" id="ringar" role="group" aria-label="Ringarna på stången"></svg>
+    <div class="monster" id="monster">
+      <div class="rad"><span>Ringarna:</span><code id="gray"></code><span class="rakning" id="dragrad"></span></div>
+      <div class="rad" id="binrad"><span>Som binärt tal:</span><code id="bin"></code><span>=</span><b id="kvar"></b><span id="kvartext">drag kvar</span></div>
+    </div>
+  </div>
+  <div class="verktyg">
+    <button class="knapp liten" id="visaMonster">Göm mönstret</button>
+    <button class="knapp liten" id="omstart">Börja om</button>
+    <button class="knapp liten dold" id="nasta">Nästa</button>
+  </div>
+</section>
+
+<script src="kotten.js"></script>
+<script src="sma-ljud.js"></script>
+<script src="ursprung.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

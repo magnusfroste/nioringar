@@ -1,0 +1,16 @@
+{
+  "name": "Nio ringar",
+  "short_name": "Nio ringar",
+  "description": "Ta av alla ringar från stången – ett kinesiskt ringpussel där mönstret är ett binärt tal.",
+  "lang": "sv",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4e7c9",
+  "theme_color": "#9a6a1c",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
