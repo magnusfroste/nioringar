@@ -161,7 +161,7 @@
   }
 
   /* ---------------- drawing ---------------- */
-  var C = 70, L = 30, BASE = 232;
+  var C = 70, L = 40, BASE = 232;
   function el(tag, a, p, t) {
     var e = document.createElementNS(NS, tag);
     for (var k in a) e.setAttribute(k, a[k]);

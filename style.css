@@ -115,3 +115,16 @@ details.vuxen p { margin: 8px 0; }
 @media (prefers-reduced-motion: reduce) { .fest, .skak { animation: none; } }
 .muted { color: var(--muted); }
 .dold { display: none !important; }
+
+/* Landscape tablets and desktops: the board on the left, Kotten and the buttons on the right */
+@media (orientation: landscape) and (min-width: 760px) {
+  #spel.aktiv {
+    display: grid; grid-template-columns: minmax(0, 1fr) 300px; grid-template-rows: auto auto 1fr;
+    grid-template-areas: "rad rad" "plan besked" "plan verktyg"; column-gap: 18px; align-items: start;
+  }
+  #spel .spelrad { grid-area: rad; }
+  #spel .besked { grid-area: besked; flex-direction: column; align-items: stretch; margin-top: 14px; }
+  #spel .besked .kotte { width: 84px; height: 84px; align-self: center; }
+  #spel .plan { grid-area: plan; align-self: stretch; }
+  #spel .verktyg { grid-area: verktyg; flex-direction: column; align-items: stretch; justify-content: flex-start; }
+}
