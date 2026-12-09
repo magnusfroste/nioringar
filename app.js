@@ -89,6 +89,31 @@
 
   function prata(t) { document.getElementById('prat').textContent = t; }
 
+  /* ---------------- dubbeltryck ----------------
+     Ett andra tryck på samma ring (eller samma knapp) inom 450 ms räknas inte – annars åker
+     ringen på och genast av igen, och det blir två drag. Ett tryck på en annan ring räknas,
+     så den som är snabb kan fortsätta. */
+  var SPARR = 450, senastTryck = null, stoppaKlick = false;
+  document.addEventListener('pointerdown', function (e) {
+    var t = e.target && e.target.closest && e.target.closest('button, .kol');
+    if (!t) return;
+    var nu = Date.now(), ring = t.getAttribute('data-ring'), f = senastTryck;
+    var igen = f && nu - f.t < SPARR && (ring !== null && f.ring !== null ? ring === f.ring :
+      Math.abs(e.clientX - f.x) < 40 && Math.abs(e.clientY - f.y) < 40);
+    if (igen) {
+      stoppaKlick = true;
+      e.stopImmediatePropagation(); e.preventDefault();
+      return;
+    }
+    stoppaKlick = false;
+    senastTryck = { t: nu, x: e.clientX, y: e.clientY, ring: ring };
+  }, true);
+  document.addEventListener('click', function (e) {
+    var stopp = stoppaKlick;
+    stoppaKlick = false;
+    if (stopp && e.detail) { e.stopImmediatePropagation(); e.preventDefault(); }
+  }, true);
+
   function tryck(k) {
     if (S.klar || k < 1 || k > S.n) return false;
     var h = hinder(S.st, k);
@@ -120,6 +145,8 @@
     V.sma('stjarna');
     var nasta = document.getElementById('nasta');
     nasta.classList.remove('dold');
+    /* på en liten skärm hamnar knappen under kanten – visa den */
+    setTimeout(function () { if (nasta.scrollIntoView) nasta.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 50);
     document.getElementById('plan').classList.add('fest');
     setTimeout(function () { document.getElementById('plan').classList.remove('fest'); }, 800);
     if (S.steg >= 0) {
@@ -182,7 +209,7 @@
     var xr = L + n * C + 24;   /* the open end of the bar, where rings come off */
     for (var k = n; k >= 1; k--) {
       var i = n - k, x = L + i * C + C / 2, pa = on(S.st, k);
-      var kol = el('rect', { x: L + i * C, y: 0, width: C, height: H, class: 'kol', tabindex: 0, role: 'button',
+      var kol = el('rect', { x: L + i * C, y: 0, width: C, height: H, class: 'kol', tabindex: 0, role: 'button', 'data-ring': k,
         'aria-label': 'Ring ' + k + (pa ? ', på stången' : ', av') }, svg);
       if (S.tips === k) el('rect', { x: L + i * C + 3, y: 4, width: C - 6, height: BASE - 8, rx: 14, class: 'tipsbg' }, svg, null).style.pointerEvents = 'none';
       var g = el('g', { id: 'ring' + k, class: S.tips === k ? 'tips' : '' }, svg);
