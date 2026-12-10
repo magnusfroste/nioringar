@@ -209,7 +209,9 @@
     var xr = L + n * C + 24;   /* the open end of the bar, where rings come off */
     for (var k = n; k >= 1; k--) {
       var i = n - k, x = L + i * C + C / 2, pa = on(S.st, k);
-      var kol = el('rect', { x: L + i * C, y: 0, width: C, height: H, class: 'kol', tabindex: 0, role: 'button', 'data-ring': k,
+      /* a ring's tap area is its whole column; the outer two reach the edges of the picture */
+      var x0 = i === 0 ? 0 : L + i * C, x1 = i === n - 1 ? W : L + (i + 1) * C;
+      var kol = el('rect', { x: x0, y: 0, width: x1 - x0, height: H, class: 'kol', tabindex: 0, role: 'button', 'data-ring': k,
         'aria-label': 'Ring ' + k + (pa ? ', på stången' : ', av') }, svg);
       if (S.tips === k) el('rect', { x: L + i * C + 3, y: 4, width: C - 6, height: BASE - 8, rx: 14, class: 'tipsbg' }, svg, null).style.pointerEvents = 'none';
       var g = el('g', { id: 'ring' + k, class: S.tips === k ? 'tips' : '' }, svg);
